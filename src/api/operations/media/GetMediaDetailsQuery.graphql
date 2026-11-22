@@ -39,7 +39,7 @@ query GetMediaDetailsQuery($id: Int) {
         }
         genres
         synonyms
-        averageScore
+        weightedScore
         meanScore
         popularity
         favourites

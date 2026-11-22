@@ -2,10 +2,75 @@ add_library(anilex_sources SHARED
         # sources
         main.cpp
 
-
         # includes
-        ../include/api/GraphQLOperation.hpp
-        ../include/generated/anilist_enums.h
+        ../include/EnumConverter.hpp
+        ../include/generated/GraphQLCommon.h
+        ../include/generated/GraphQLInputs.h
+        ../include/generated/GraphQLFragments.h
+        ../include/generated/operations/GenreTagCollectionQuery.h
+        ../include/generated/operations/MediaTagCollectionQuery.h
+        ../include/generated/operations/ToggleLikeMutation.h
+        ../include/generated/operations/ActivityDetailsQuery.h
+        ../include/generated/operations/ActivityFeedQuery.h
+        ../include/generated/operations/DeleteActivityMutation.h
+        ../include/generated/operations/DeleteActivityReplyMutation.h
+        ../include/generated/operations/SaveActivityReplyMutation.h
+        ../include/generated/operations/SaveMessageActivityMutation.h
+        ../include/generated/operations/SaveTextActivityMutation.h
+        ../include/generated/operations/ToggleActivityPinMutation.h
+        ../include/generated/operations/ToggleActivitySubscriptionMutation.h
+        ../include/generated/operations/GetCharacterDetailsQuery.h
+        ../include/generated/operations/SearchCharacterQuery.h
+        ../include/generated/operations/GetUserFavoriteAnimeQuery.h
+        ../include/generated/operations/GetUserFavoriteCharacterQuery.h
+        ../include/generated/operations/GetUserFavoriteMangaQuery.h
+        ../include/generated/operations/GetUserFavoriteStaffQuery.h
+        ../include/generated/operations/GetUserFavoriteStudioQuery.h
+        ../include/generated/operations/ToggleFavoriteMutation.h
+        ../include/generated/operations/DeleteMediaListMutation.h
+        ../include/generated/operations/GetMediaCharactersQuery.h
+        ../include/generated/operations/GetMediaDetailsQuery.h
+        ../include/generated/operations/GetMediaRecomRelatQuery.h
+        ../include/generated/operations/GetMediaStaffQuery.h
+        ../include/generated/operations/GetMediaStatsQuery.h
+        ../include/generated/operations/SaveMediaListMutation.h
+        ../include/generated/operations/SearchAnimeQuery.h
+        ../include/generated/operations/SearchMangaQuery.h
+        ../include/generated/operations/FollowerListQuery.h
+        ../include/generated/operations/FollowingListQuery.h
+        ../include/generated/operations/ToggleFollowMutation.h
+        ../include/generated/operations/GetReviewDetailsQuery.h
+        ../include/generated/operations/MediaTrends.h
+        ../include/generated/operations/RateReviewMutation.h
+        ../include/generated/operations/GetStaffCharactersQuery.h
+        ../include/generated/operations/GetStaffDetailsQuery.h
+        ../include/generated/operations/StaffMedia.h
+        ../include/generated/operations/SearchStaffQuery.h
+        ../include/generated/operations/GetStudioInfoQuery.h
+        ../include/generated/operations/SearchStudioQuery.h
+        ../include/generated/operations/DeleteThreadCommentMutation.h
+        ../include/generated/operations/DeleteThreadMutation.h
+        ../include/generated/operations/GetCommentsOfThreadQuery.h
+        ../include/generated/operations/GetThreadsQuery.h
+        ../include/generated/operations/ToggleThreadSubscriptionMutation.h
+        ../include/generated/operations/UpdateThreadMutation.h
+        ../include/generated/operations/CreateCustomListMutation.h
+        ../include/generated/operations/DeleteCustomListMutation.h
+        ../include/generated/operations/GetUnreadNotificationsQuery.h
+        ../include/generated/operations/Notifications.h
+        ../include/generated/operations/GetUserOptionsQuery.h
+        ../include/generated/operations/GetUserProfile.h
+        ../include/generated/operations/SearchUserQuery.h
+        ../include/generated/operations/UserStatsAnimeOverview.h
+        ../include/generated/operations/UserStatsMangaOverview.h
+        ../include/generated/operations/GetStaffAnimeQuery.h
+        ../include/generated/operations/GetStaffMangaQuery.h
+        ../include/generated/operations/GetStudiosAnimeQuery.h
+        ../include/generated/operations/GetUserStatsQuery.h
+        ../include/generated/operations/GetVoiceActorsQuery.h
+        ../include/generated/operations/GetViewerQuery.h
+        ../include/generated/GraphQL.h
+        ../include/generated/GraphQLEnums.h
 )
 
 target_include_directories(anilex_sources PUBLIC
@@ -25,82 +90,17 @@ qt_add_executable(${PROJECT_NAME} main.cpp)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE anilex_sources)
 
+# Collect every GraphQL document from the api tree instead of listing them by
+# hand. Operations are moved/renamed regularly, so a hard-coded list keeps
+# going stale and breaks the CMake configure step. CONFIGURE_DEPENDS makes
+# CMake re-run when documents are added or removed.
+file(GLOB_RECURSE GRAPHQL_RESOURCE_FILES
+        CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/api/*.graphql"
+)
+
 qt_add_resources(${PROJECT_NAME} "graphql_queries"
         PREFIX "/graphql"
-        BASE "${CMAKE_SOURCE_DIR}/src/api"
-        FILES
-        ./api/operations/profile/FollowerListQuery.graphql
-        ./api/operations/profile/ToggleFollowMutation.graphql
-        ./api/operations/profile/FollowingListQuery.graphql
-        ./api/operations/favorite/GetUserFavoriteCharacterQuery.graphql
-        ./api/operations/favorite/ToggleFavoriteMutation.graphql
-        ./api/operations/favorite/GetUserFavoriteMangaQuery.graphql
-        ./api/operations/favorite/GetUserFavoriteStudioQuery.graphql
-        ./api/operations/favorite/GetUserFavoriteAnimeQuery.graphql
-        ./api/operations/favorite/GetUserFavoriteStaffQuery.graphql
-        ./api/operations/activity/SaveMessageActivityMutation.graphql
-        ./api/operations/activity/ToggleActivityPinMutation.graphql
-        ./api/operations/activity/DeleteActivityMutation.graphql
-        ./api/operations/activity/SaveActivityReplyMutation.graphql
-        ./api/operations/activity/ToggleActivitySubscriptionMutation.graphql
-        ./api/operations/activity/ActivityDetailsQuery.graphql
-        ./api/operations/activity/ActivityFeedQuery.graphql
-        ./api/operations/activity/DeleteActivityReplyMutation.graphql
-        ./api/operations/activity/SaveTextActivityMutation.graphql
-        ./api/operations/viewer/GetViewerQuery.graphql
-        ./api/operations/GenreTagCollectionQuery.graphql
-        ./api/operations/media/SearchMangaQuery.graphql
-        ./api/operations/media/GetMediaListCollectionQuery.graphql
-        ./api/operations/media/GetMediaRecomRelatQuery.graphql
-        ./api/operations/media/SaveMediaListMutation.graphql
-        ./api/operations/media/DeleteMediaListMutation.graphql
-        ./api/operations/media/GetMediaDetailsQuery.graphql
-        ./api/operations/media/GetMediaCharactersQuery.graphql
-        ./api/operations/media/SearchAnimeQuery.graphql
-        ./api/operations/media/GetMediaStaffQuery.graphql
-        ./api/operations/media/GetMediaStatsQuery.graphql
-        ./api/operations/studio/SearchStudioQuery.graphql
-        ./api/operations/studio/GetStudioInfoQuery.graphql
-        ./api/operations/MediaTagCollectionQuery.graphql
-        ./api/operations/character/SearchCharacterQuery.graphql
-        ./api/operations/character/GetCharacterDetailsQuery.graphql
-        ./api/operations/review/GetReviewsQuery.graphql
-        ./api/operations/review/RateReviewMutation.graphql
-        ./api/operations/review/GetReviewDetailsQuery.graphql
-        ./api/operations/ToggleLikeMutation.graphql
-        ./api/operations/user/DeleteCustomListMutation.graphql
-        ./api/operations/user/stats/GetUserStatsQuery.graphql
-        ./api/operations/user/stats/GetVoiceActorsAnimeQuery.graphql
-        ./api/operations/user/stats/GetAnimeOverviewQuery.graphql
-        ./api/operations/user/stats/GetStaffMangaQuery.graphql
-        ./api/operations/user/stats/GetMangaOverviewQuery.graphql
-        ./api/operations/user/stats/GetStaffAnimeQuery.graphql
-        ./api/operations/user/stats/GetStudiosQuery.graphql
-        ./api/operations/user/GetUserNotificationsQuery.graphql
-        ./api/operations/user/GetUnreadNotificationsQuery.graphql
-        ./api/operations/user/CreateCustomListMutation.graphql
-        ./api/operations/user/GetUserOptionsQuery.graphql
-        ./api/operations/user/SearchUserQuery.graphql
-        ./api/operations/user/GetUserProfileQuery.graphql
-        ./api/operations/old_queries/DeleteActivityMutation.graphql
-        ./api/operations/old_queries/ActivityUpdateMutation.graphql
-        ./api/operations/old_queries/DeleteActivityReplyMutation.graphql
-        ./api/operations/old_queries/ActivityUpdateReplyMutation.graphql
-        ./api/operations/thread/DeleteThreadCommentMutation.graphql
-        ./api/operations/thread/UpdateThreadMutation.graphql
-        ./api/operations/thread/ToggleThreadSubscriptionMutation.graphql
-        ./api/operations/thread/DeleteThreadMutation.graphql
-        ./api/operations/thread/GetThreadCommentsQuery.graphql
-        ./api/operations/thread/GetThreadQuery.graphql
-        ./api/operations/staff/GetStaffMediaQuery.graphql
-        ./api/operations/staff/GetStaffDetailsQuery.graphql
-        ./api/operations/staff/GetStaffCharactersQuery.graphql
-        ./api/operations/staff/SearchStaffQuery.graphql
-        ./api/operations/home/GetPopularMoreQuery.graphql
-        ./api/operations/home/GetNewMoreQuery.graphql
-        ./api/operations/home/GetSeasonMoreQuery.graphql
-        ./api/operations/home/GetReleasingMoreQuery.graphql
-        ./api/operations/home/GetHomeScreenQuery.graphql
-        ./api/operations/home/GetTrendingMoreQuery.graphql
-        ./api/operations/home/GetAiringScheduleQuery.graphql
+        BASE "${CMAKE_CURRENT_SOURCE_DIR}/api"
+        FILES ${GRAPHQL_RESOURCE_FILES}
 )

@@ -55,6 +55,39 @@ AniLex aims to fix that by being:
 
 ---
 
+### Compilation 
+
+#### Needed dependencies 
+1. [uv package manager](https://github.com/astral-sh/uv#installation)
+2. [c++ compiler](https://gcc.gnu.org/)
+3. [qt6](https://www.qt.io/)
+4. [cmake](https://cmake.org/)
+
+Compilation steps: 
+```bash
+# Generate needed GraphQL code 
+cd codegen 
+uv venv 
+source .venv/bin/activate
+uv pip install -r requirements.txt 
+uv run main.py 
+
+cd .. 
+# If you have Ninja installed use -G Ninja 
+# Depending of if you want to build Debug or Release set 
+# it to -DCMAKE_BUILD_TYPE=Debug or -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+```
+
+Run it: 
+```bash 
+chmod +x ./build/src/AniLex
+./build/src/AniLex &
+```
+
+---
+
 ### Naming
 
 As a German programming student, I took inspiration from the word **"Lexikon"** (meaning encyclopedia or dictionary).  
