@@ -344,7 +344,7 @@ class Planner:
 
     # -- operation planning ----------------------------------------------
 
-    def _plan_operation(self, op: OperationDefinitionNode, source_path: Path) -> OperationPlan:
+    def plan_operation(self, op: OperationDefinitionNode, source_path: Path) -> OperationPlan:
         assert op.name is not None
         op_name = op.name.value
         op_cpp_name = cpp_type_name(op_name)
