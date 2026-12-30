@@ -6,3 +6,7 @@ include/generated
 docs
 __pycache__
 *.log
+build-flatpak/
+.flatpak-builder/
+repo/
+*.flatpak

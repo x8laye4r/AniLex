@@ -90,17 +90,9 @@ qt_add_executable(${PROJECT_NAME} main.cpp)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE anilex_sources)
 
-# Collect every GraphQL document from the api tree instead of listing them by
-# hand. Operations are moved/renamed regularly, so a hard-coded list keeps
-# going stale and breaks the CMake configure step. CONFIGURE_DEPENDS makes
-# CMake re-run when documents are added or removed.
-file(GLOB_RECURSE GRAPHQL_RESOURCE_FILES
-        CONFIGURE_DEPENDS
-        "${CMAKE_CURRENT_SOURCE_DIR}/api/*.graphql"
-)
+include(GNUInstallDirs)
 
-qt_add_resources(${PROJECT_NAME} "graphql_queries"
-        PREFIX "/graphql"
-        BASE "${CMAKE_CURRENT_SOURCE_DIR}/api"
-        FILES ${GRAPHQL_RESOURCE_FILES}
+install(TARGETS ${PROJECT_NAME} anilex_sources
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
