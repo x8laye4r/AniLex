@@ -90,3 +90,5 @@ http-client.private.env.json
 
 include/generated
 docs
+*.log
+__pycache__/

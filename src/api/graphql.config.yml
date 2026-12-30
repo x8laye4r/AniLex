@@ -1,7 +1,9 @@
 projects:
   app:
     schema: "./schema.graphql"
-    documents: "**/*.graphql"
+    documents:
+      - "**/*.graphql"
+      - "**/**/*.graphql"
     extensions:
       endpoints:
         default:
