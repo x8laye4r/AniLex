@@ -57,7 +57,7 @@ add_library(anilex_sources SHARED
         ../include/generated/operations/CreateCustomListMutation.h
         ../include/generated/operations/DeleteCustomListMutation.h
         ../include/generated/operations/GetUnreadNotificationsQuery.h
-        ../include/generated/operations/Notifications.h
+        ../include/generated/operations/UserNotificationsQuery.h
         ../include/generated/operations/GetUserOptionsQuery.h
         ../include/generated/operations/GetUserProfile.h
         ../include/generated/operations/SearchUserQuery.h
