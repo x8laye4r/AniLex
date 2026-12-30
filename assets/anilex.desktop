@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AniLex
+Comment=Track your anime and manga lists using AniList
+Exec=AniLex
+Icon=anilex
+Terminal=false
+Categories=Utility;

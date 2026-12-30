@@ -1,0 +1,8 @@
+.git
+.idea
+build
+cmake-build-*
+include/generated
+docs
+__pycache__
+*.log

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>AniLex</title>
+  <defs>
+    <linearGradient id="background" x2="0.8" y2="1">
+      <stop stop-color="#5265ed"/>
+      <stop offset="1" stop-color="#322184"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#background)"/>
+  <path d="M29 96 58 33Q64 21 70 33L99 96" fill="none" stroke="#fff"
+        stroke-width="16" stroke-linecap="round"/>
+  <path d="M55 75Q55 71 59 73L79 85Q82 87 79 89L59 101Q55 103 55 99Z" fill="#67ffe0"/>
+</svg>
