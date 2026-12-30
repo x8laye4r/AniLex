@@ -92,3 +92,9 @@ include/generated
 docs
 *.log
 __pycache__/
+
+build-flatpak/
+.flatpak-builder/
+repo/
+*.flatpak
+.altoignore
