@@ -4,7 +4,7 @@
 
 A modern, fast, and native desktop client for AniList.
 
-![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
 ![Qt](https://img.shields.io/badge/Qt-6-41CD52?logo=qt&logoColor=white)
 [![Crowdin](https://badges.crowdin.net/anilex/localized.svg)](https://crowdin.com/project/anilex)
 ![Status](https://img.shields.io/badge/Status-Under%20Development-orange)
@@ -47,7 +47,7 @@ AniLex aims to fix that by being:
 ---
 
 ### Used in this Project
-- **Language:** [C++23](https://en.cppreference.com/cpp/23)
+- **Language:** [C++20](https://en.cppreference.com/cpp/20)
 - **Framework:** [Qt6](https://www.qt.io/development/qt-framework/qt6)
 - **Libraries:** [QtKeychain](https://github.com/frankosterfeld/qtkeychain)
 - **Python**: [CodeGen](https://www.python.org/)
