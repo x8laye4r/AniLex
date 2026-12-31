@@ -1,38 +1,38 @@
 #include <QApplication>
 #include <QTranslator>
 #include <QLocale>
-#include <QDateTime>
 #include <QFile>
 #include <QDebug>
+#include <QString>
 #include <QWidget>
-#include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QUrl>
-#include "generated/GraphQL.h" // all needed graphql operations
 #include "generated/operations/GetMediaDetailsQuery.h"
+
+using namespace Qt::StringLiterals;
 
 
 static void anilexLogHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg) {
-  QString timeStr = QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss.zzz");
+  QString timeStr = QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss.zzz"_L1);
   QString levelText;
 
   switch (type) {
-    case QtDebugMsg: levelText = "DEBUG"; break;
-    case QtInfoMsg: levelText = "INFO"; break;
-    case QtWarningMsg: levelText = "WARNING"; break;
-    case QtCriticalMsg: levelText = "CRITICAL"; break;
-    case QtFatalMsg: levelText = "FATAL"; break;
+    case QtDebugMsg: levelText = "DEBUG"_L1; break;
+    case QtInfoMsg: levelText = "INFO"_L1; break;
+    case QtWarningMsg: levelText = "WARNING"_L1; break;
+    case QtCriticalMsg: levelText = "CRITICAL"_L1; break;
+    case QtFatalMsg: levelText = "FATAL"_L1; break;
   }
 
-  QString file = context.file ? QString(context.file) : "Unknown";
-  QString function = context.function ? QString(context.function) : "Unknown";
+  QString file = context.file ? QString::fromUtf8(context.file) : "Unknown"_L1;
+  QString function = context.function ? QString::fromUtf8(context.function) : "Unknown"_L1;
 
-  const QString logLine = QString("[%1] [%2] %3 (%4:%5, %6)\n")
+  const QString logLine = QString::fromLatin1("[%1] [%2] %3 (%4:%5, %6)\n")
                                   .arg(timeStr, levelText, msg, file,
                                     QString::number(context.line), function);
 
-  QFile logFile("anilex.log");
+  QFile logFile("anilex.log"_L1);
   if (logFile.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
     QTextStream out(&logFile);
     out << logLine;
@@ -56,10 +56,10 @@ void fetchMedia(
   graphql::operations::GetMediaDetailsQuery operation;
   operation.variables.id = mediaId;
 
-  QNetworkRequest request(QUrl(QStringLiteral("https://graphql.anilist.co")));
+  QNetworkRequest request(QUrl("https://graphql.anilist.co"_L1));
   request.setHeader(
         QNetworkRequest::ContentTypeHeader,
-        QStringLiteral("application/json")
+        "application/json"_L1
     );
   request.setRawHeader("Accept", "application/json");
 
@@ -102,13 +102,13 @@ void fetchMedia(
 
 int main(int argc, char *argv[]) {
   QApplication app(argc, argv);
-  QApplication::setApplicationName("AniLex");
-  QApplication::setApplicationVersion("0.0.1");
+  QApplication::setApplicationName("AniLex"_L1);
+  QApplication::setApplicationVersion("0.0.1"_L1);
 
   qInstallMessageHandler(anilexLogHandler);
 
   QTranslator translator;
-  if (translator.load(QLocale::system(), "anilex", "_", ":/i18n")) {
+  if (translator.load(QLocale::system(), "anilex"_L1, "_"_L1, ":/i18n"_L1)) {
     qInfo() << "Loaded translation:" << translator.filePath();
     QApplication::installTranslator(&translator);
   } else {
