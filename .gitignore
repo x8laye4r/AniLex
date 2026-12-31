@@ -98,3 +98,4 @@ build-flatpak/
 repo/
 *.flatpak
 .altoignore
+./include/Version.h

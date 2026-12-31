@@ -1,8 +1,9 @@
 FROM debian:stable
 
+ARG ARCH=x86_64
 ARG QT_VERSION=6.10.1
 ARG QTKEYCHAIN_VERSION=0.18.0
-ARG QT_ROOT=/opt/Qt/${QT_VERSION}/gcc_64
+ARG QT_ROOT=/opt/Qt/current
 
 ENV DEBIAN_FRONTEND=noninteractive \
     QT_ROOT=${QT_ROOT} \
@@ -71,8 +72,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN python3 -m venv /opt/tools \
     && /opt/tools/bin/pip install --no-cache-dir aqtinstall graphql-core
 
-RUN /opt/tools/bin/aqt install-qt linux desktop "${QT_VERSION}" linux_gcc_64 \
-        --outputdir /opt/Qt
+RUN case "${ARCH}" in \
+        x86_64) \
+            /opt/tools/bin/aqt install-qt linux desktop "${QT_VERSION}" linux_gcc_64 --outputdir /opt/Qt \
+            && ln -s "/opt/Qt/${QT_VERSION}/gcc_64" /opt/Qt/current \
+            ;; \
+        aarch64) \
+            /opt/tools/bin/aqt install-qt linux_arm64 desktop "${QT_VERSION}" linux_gcc_arm64 --outputdir /opt/Qt \
+            && ln -s "/opt/Qt/${QT_VERSION}/gcc_arm64" /opt/Qt/current \
+            ;; \
+        *) \
+            echo "Unsupported ARCH: ${ARCH}" >&2; exit 1 \
+            ;; \
+    esac
 
 # build qt6keychain
 RUN git clone --depth 1 --branch "${QTKEYCHAIN_VERSION}" \
@@ -94,4 +106,4 @@ COPY . .
 
 RUN /opt/tools/bin/python codegen/main.py
 
-RUN bash scripts/build_appimage.sh
+RUN ARCH="${ARCH}" bash scripts/build_appimage.sh

@@ -88,6 +88,15 @@ target_link_libraries(anilex_sources PUBLIC
 
 qt_add_executable(${PROJECT_NAME} main.cpp)
 
+qt_add_translations(${PROJECT_NAME}
+        TS_FILES
+        ../assets/translations/anilex_de_DE.ts
+        ../assets/translations/anilex_en_US.ts
+        ../assets/translations/anilex_es_ES.ts
+        ../assets/translations/anilex_ja_JP.ts
+        RESOURCE_PREFIX "/i18n"
+)
+
 target_link_libraries(${PROJECT_NAME} PRIVATE anilex_sources)
 
 include(GNUInstallDirs)

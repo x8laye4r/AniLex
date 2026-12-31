@@ -20,3 +20,10 @@ include_directories(include)
 
 add_subdirectory(src)
 add_subdirectory(assets)
+
+# create a Version.h header
+configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/Version.h.in"
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/Version.h"
+        @ONLY
+)

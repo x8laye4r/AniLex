@@ -7,7 +7,7 @@ BUILD_DIR="$ROOT/build"
 RELEASE_DIR="$BUILD_DIR/release"
 APPIMAGE_DIR="$BUILD_DIR/appimage"
 APPDIR_PATH="$APPIMAGE_DIR/AppDir"
-SYSTEM_ARCHITECTURE="x86_64" # change if needed for another architecture
+SYSTEM_ARCHITECTURE="${ARCH:-$(uname -m)}"
 OUTPUT_APPIMAGE="$APPIMAGE_DIR/AniLex-$SYSTEM_ARCHITECTURE.AppImage"
 
 # create needed dirs

@@ -11,6 +11,7 @@
 #include <QUrl>
 #include "generated/GraphQL.h" // all needed graphql operations
 #include "generated/operations/GetMediaDetailsQuery.h"
+#include "Version.h"
 
 
 static void anilexLogHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg) {
@@ -102,8 +103,8 @@ void fetchMedia(
 
 int main(int argc, char *argv[]) {
   QApplication app(argc, argv);
-  QApplication::setApplicationName("AniLex");
-  QApplication::setApplicationVersion("0.0.1");
+  QApplication::setApplicationName(QStringLiteral("AniLex"));
+  QApplication::setApplicationVersion(QStringLiteral(PROJECT_VERSION_STRING));
 
   qInstallMessageHandler(anilexLogHandler);
 

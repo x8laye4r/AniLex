@@ -10,3 +10,4 @@ build-flatpak/
 .flatpak-builder/
 repo/
 *.flatpak
+./include/Version.h
