@@ -1,92 +1,54 @@
-add_library(anilex_sources SHARED
-        # sources
-        main.cpp
-
-        # includes
-        ../include/EnumConverter.hpp
-        ../include/generated/GraphQLCommon.h
-        ../include/generated/GraphQLInputs.h
-        ../include/generated/GraphQLFragments.h
-        ../include/generated/operations/GenreTagCollectionQuery.h
-        ../include/generated/operations/MediaTagCollectionQuery.h
-        ../include/generated/operations/ToggleLikeMutation.h
-        ../include/generated/operations/ActivityDetailsQuery.h
-        ../include/generated/operations/ActivityFeedQuery.h
-        ../include/generated/operations/DeleteActivityMutation.h
-        ../include/generated/operations/DeleteActivityReplyMutation.h
-        ../include/generated/operations/SaveActivityReplyMutation.h
-        ../include/generated/operations/SaveMessageActivityMutation.h
-        ../include/generated/operations/SaveTextActivityMutation.h
-        ../include/generated/operations/ToggleActivityPinMutation.h
-        ../include/generated/operations/ToggleActivitySubscriptionMutation.h
-        ../include/generated/operations/GetCharacterDetailsQuery.h
-        ../include/generated/operations/SearchCharacterQuery.h
-        ../include/generated/operations/GetUserFavoriteAnimeQuery.h
-        ../include/generated/operations/GetUserFavoriteCharacterQuery.h
-        ../include/generated/operations/GetUserFavoriteMangaQuery.h
-        ../include/generated/operations/GetUserFavoriteStaffQuery.h
-        ../include/generated/operations/GetUserFavoriteStudioQuery.h
-        ../include/generated/operations/ToggleFavoriteMutation.h
-        ../include/generated/operations/DeleteMediaListMutation.h
-        ../include/generated/operations/GetMediaCharactersQuery.h
-        ../include/generated/operations/GetMediaDetailsQuery.h
-        ../include/generated/operations/GetMediaRecomRelatQuery.h
-        ../include/generated/operations/GetMediaStaffQuery.h
-        ../include/generated/operations/GetMediaStatsQuery.h
-        ../include/generated/operations/SaveMediaListMutation.h
-        ../include/generated/operations/SearchAnimeQuery.h
-        ../include/generated/operations/SearchMangaQuery.h
-        ../include/generated/operations/FollowerListQuery.h
-        ../include/generated/operations/FollowingListQuery.h
-        ../include/generated/operations/ToggleFollowMutation.h
-        ../include/generated/operations/GetReviewDetailsQuery.h
-        ../include/generated/operations/MediaTrends.h
-        ../include/generated/operations/RateReviewMutation.h
-        ../include/generated/operations/GetStaffCharactersQuery.h
-        ../include/generated/operations/GetStaffDetailsQuery.h
-        ../include/generated/operations/StaffMedia.h
-        ../include/generated/operations/SearchStaffQuery.h
-        ../include/generated/operations/GetStudioInfoQuery.h
-        ../include/generated/operations/SearchStudioQuery.h
-        ../include/generated/operations/DeleteThreadCommentMutation.h
-        ../include/generated/operations/DeleteThreadMutation.h
-        ../include/generated/operations/GetCommentsOfThreadQuery.h
-        ../include/generated/operations/GetThreadsQuery.h
-        ../include/generated/operations/ToggleThreadSubscriptionMutation.h
-        ../include/generated/operations/UpdateThreadMutation.h
-        ../include/generated/operations/CreateCustomListMutation.h
-        ../include/generated/operations/DeleteCustomListMutation.h
-        ../include/generated/operations/GetUnreadNotificationsQuery.h
-        ../include/generated/operations/UserNotificationsQuery.h
-        ../include/generated/operations/GetUserOptionsQuery.h
-        ../include/generated/operations/GetUserProfile.h
-        ../include/generated/operations/SearchUserQuery.h
-        ../include/generated/operations/UserStatsAnimeOverview.h
-        ../include/generated/operations/UserStatsMangaOverview.h
-        ../include/generated/operations/GetStaffAnimeQuery.h
-        ../include/generated/operations/GetStaffMangaQuery.h
-        ../include/generated/operations/GetStudiosAnimeQuery.h
-        ../include/generated/operations/GetUserStatsQuery.h
-        ../include/generated/operations/GetVoiceActorsQuery.h
-        ../include/generated/operations/GetViewerQuery.h
-        ../include/generated/GraphQL.h
-        ../include/generated/GraphQLEnums.h
+# put here files here which don't need moc
+add_library(anilex_core STATIC
+    ${PROJECT_SOURCE_DIR}/src/auth/Authenticator.cpp
+    ${PROJECT_SOURCE_DIR}/include/auth/Authenticator.h
+    ${PROJECT_SOURCE_DIR}/src/auth/AuthServer.cpp
+    ${PROJECT_SOURCE_DIR}/include/auth/AuthServer.h
 )
-
-target_include_directories(anilex_sources PUBLIC
-        "${CMAKE_SOURCE_DIR}/include"
-)
-
-target_link_libraries(anilex_sources PUBLIC
+target_link_libraries(anilex_core PUBLIC
         Qt6::Core
+        Qt6::Network
+)
+target_include_directories(anilex_core PUBLIC
+        "${PROJECT_SOURCE_DIR}/include"
+)
+
+set_target_properties(anilex_core PROPERTIES
+    AUTOMOC OFF
+    AUTOUIC OFF
+    AUTORCC OFF
+)
+anilex_set_options(anilex_core)
+
+# put only files here which needs moc
+add_library(anilex_moc STATIC
+        # includes
+        "${PROJECT_SOURCE_DIR}/include/generated/GraphQLEnums.h"
+)
+target_link_libraries(anilex_moc PUBLIC
+        anilex_core
         Qt6::Gui
         Qt6::Widgets
-        Qt6::Network
-        Qt6::Svg
         Qt6Keychain::Qt6Keychain
 )
+anilex_set_options(anilex_moc)
 
 qt_add_executable(${PROJECT_NAME} main.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE anilex_moc)
+anilex_set_options(${PROJECT_NAME})
+
+target_precompile_headers(AniLex PRIVATE
+        <QApplication>
+        <QWidget>
+        <QString>
+        <QDebug>
+        <QFile>
+        <QTranslator>
+        <QLocale>
+        <QNetworkAccessManager>
+        <QNetworkRequest>
+        <QNetworkReply>
+)
 
 qt_add_translations(${PROJECT_NAME}
         TS_FILES
@@ -99,9 +61,6 @@ qt_add_translations(${PROJECT_NAME}
 
 target_link_libraries(${PROJECT_NAME} PRIVATE anilex_sources)
 
-include(GNUInstallDirs)
-
-install(TARGETS ${PROJECT_NAME} anilex_sources
+install(TARGETS ${PROJECT_NAME}
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
