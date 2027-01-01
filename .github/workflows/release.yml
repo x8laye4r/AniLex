@@ -94,11 +94,30 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          shopt -s globstar
-          VERSION="$(grep -oP 'project\(AniLex VERSION \K[0-9.]+' CMakeLists.txt)"
+          shopt -s globstar nullglob
+          VERSION="$(grep -oPz 'project\(\s*AniLex\s+VERSION\s+\K[0-9.]+' CMakeLists.txt | tr -d '\0')"
           echo "Releasing v$VERSION"
+          
+          files=()
+          for f in artifacts/**/AniLex*.AppImage* artifacts/**/AniLex*.flatpak*; do
+            [[ -f "$f" ]] || continue
+            dir="$(dirname "$f")"
+            base="$(basename "$f")"
+            if [[ "$base" != *"$VERSION"* ]]; then
+              new_base="${base/AniLex/AniLex-$VERSION}"
+              mv "$f" "$dir/$new_base"
+              f="$dir/$new_base"
+            fi
+            files+=("$f")
+          done
+          
+          if (( ${#files[@]} == 0 )); then
+            echo "Nothing to release" >&2
+            exit 1
+          fi
+          
           gh release create "v$VERSION" \
             --target "$GITHUB_SHA" \
             --title "AniLex v$VERSION" \
             --generate-notes \
-            artifacts/**/AniLex*.AppImage* artifacts/**/AniLex*.flatpak*
+            "${files[@]}"
