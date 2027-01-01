@@ -39,6 +39,7 @@ cmake --build "$RELEASE_DIR" -j"$(nproc)"
 cd "$APPIMAGE_DIR"
 QMAKE="$(command -v qmake6)" \
  EXTRA_PLATFORM_PLUGINS="libqwayland-egl.so;libqwayland-generic.so" \
+ EXTRA_QT_MODULES="waylandcompositor" \
  "$BUILD_DIR/linuxdeploy-$SYSTEM_ARCHITECTURE.AppImage" \
     --appdir "$APPDIR_PATH" \
     -e "$RELEASE_DIR/src/AniLex" \
