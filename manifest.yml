@@ -24,10 +24,26 @@ modules:
     sources:
       - type: git
         url: https://github.com/frankosterfeld/qtkeychain.git
-        tag: 0.15.0
+        tag: 0.18.0
+
+  - python3-graphql-core.json
 
   - name: anilex
     buildsystem: cmake-ninja
+    config-opts:
+      - "-DANILEX_FLATPAK_BUILD=ON"
     sources:
       - type: dir
         path: .
+        skip:
+          - build
+          - build-flatpak
+          - cmake-build-debug
+          - cmake-build-release
+          - repo
+          - .flatpak-builder
+          - .git
+          - .idea
+          - codegen/.venv
+          - include/generated
+          - AniLex.flatpak

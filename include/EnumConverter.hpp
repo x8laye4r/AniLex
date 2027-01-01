@@ -3,6 +3,8 @@
 #include <QMetaObject>
 #include <QMetaEnum>
 #include <string>
+#include <stdexcept>
+#include <type_traits>
 
 template <typename T>
 concept QtEnum = std::is_enum_v<T> && requires {

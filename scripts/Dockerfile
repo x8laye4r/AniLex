@@ -1,12 +1,13 @@
-FROM debian:stable
+ARG BASE_IMAGE=debian:bookworm
+FROM ${BASE_IMAGE}
 
 ARG ARCH=x86_64
-ARG QT_VERSION=6.10.1
-ARG QTKEYCHAIN_VERSION=0.18.0
+ARG QT_VERSION=6.8.3
 ARG QT_ROOT=/opt/Qt/current
 
 ENV DEBIAN_FRONTEND=noninteractive \
     QT_ROOT=${QT_ROOT} \
+    VIRTUAL_ENV=/opt/tools \
     PATH=${QT_ROOT}/bin:/opt/tools/bin:${PATH} \
     LD_LIBRARY_PATH=${QT_ROOT}/lib \
     CMAKE_PREFIX_PATH=${QT_ROOT} \
@@ -86,24 +87,7 @@ RUN case "${ARCH}" in \
             ;; \
     esac
 
-# build qt6keychain
-RUN git clone --depth 1 --branch "${QTKEYCHAIN_VERSION}" \
-        https://github.com/frankosterfeld/qtkeychain.git /tmp/qtkeychain \
-    && cmake -S /tmp/qtkeychain -B /tmp/qtkeychain/build -G Ninja \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX="${QT_ROOT}" \
-        -DCMAKE_PREFIX_PATH="${QT_ROOT}" \
-        -DBUILD_WITH_QT6=ON \
-        -DBUILD_TEST_APPLICATION=OFF \
-        -DBUILD_TRANSLATIONS=OFF \
-    && cmake --build /tmp/qtkeychain/build \
-    && cmake --install /tmp/qtkeychain/build \
-    && rm -rf /tmp/qtkeychain \
-    && ldconfig
-
 WORKDIR /src
 COPY . .
-
-RUN /opt/tools/bin/python codegen/main.py
 
 RUN ARCH="${ARCH}" bash scripts/build_appimage.sh

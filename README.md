@@ -55,7 +55,7 @@ AniLex aims to fix that by being:
 
 ---
 
-### Compilation 
+### Compilation
 
 #### Needed dependencies 
 1. [uv package manager](https://github.com/astral-sh/uv#installation)
@@ -65,12 +65,11 @@ AniLex aims to fix that by being:
 
 Compilation steps: 
 ```bash
-# Generate needed GraphQL code 
+# setup .venv for cmake 
 cd codegen 
 uv venv 
 source .venv/bin/activate
 uv pip install -r requirements.txt 
-uv run main.py 
 
 cd .. 
 # If you have Ninja installed use -G Ninja 

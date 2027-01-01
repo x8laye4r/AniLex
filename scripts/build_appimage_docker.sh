@@ -1,17 +1,16 @@
 #!/bin/bash
 set -euo pipefail
 
-if [[ "${ARCH:-}" == "" ]]; then
-    echo "Usage: env ARCH=... bash $0"
-    exit 1
-fi
+ARCH="${ARCH:-$(uname -m)}"
 
 case "$ARCH" in
     x86_64)
         platform=linux/amd64
+        base_image=debian:bookworm
         ;;
     aarch64)
         platform=linux/arm64/v8
+        base_image=debian:trixie
         ;;
     *)
         echo "unknown architecture: $ARCH"
@@ -29,6 +28,7 @@ mkdir -p "$OUTPUT_DIR"
 docker build \
     --pull \
     --platform "$platform" \
+    --build-arg "BASE_IMAGE=$base_image" \
     --build-arg "ARCH=$ARCH" \
     -f "$ROOT/scripts/Dockerfile" \
     -t "$IMAGE" \

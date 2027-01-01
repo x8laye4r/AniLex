@@ -35,17 +35,14 @@ cmake -S "$ROOT" -B "$RELEASE_DIR" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PR
 cmake --build "$RELEASE_DIR" -j"$(nproc)"
 
 
-QMAKE="$(command -v qmake6)"
-QT_PLUGINS_DIR="$("$QMAKE" -query QT_INSTALL_PLUGINS)"
-
-
 # build AppImage
 cd "$APPIMAGE_DIR"
-QMAKE="$(command -v qmake6)" "$BUILD_DIR/linuxdeploy-$SYSTEM_ARCHITECTURE.AppImage" \
+QMAKE="$(command -v qmake6)" \
+ EXTRA_PLATFORM_PLUGINS="libqwayland-egl.so;libqwayland-generic.so" \
+ "$BUILD_DIR/linuxdeploy-$SYSTEM_ARCHITECTURE.AppImage" \
     --appdir "$APPDIR_PATH" \
     -e "$RELEASE_DIR/src/AniLex" \
     --desktop-file "$ROOT/assets/anilex.desktop" \
-    --library "$QT_PLUGINS_DIR/platforms/libqwayland.so" \
     --icon-file "$ROOT/assets/icons/hicolor/16x16/anilex.png" \
     --icon-file "$ROOT/assets/icons/hicolor/32x32/anilex.png" \
     --icon-file "$ROOT/assets/icons/hicolor/64x64/anilex.png" \

@@ -5,6 +5,7 @@ cmake-build-*
 include/generated
 docs
 __pycache__
+**/.venv
 *.log
 build-flatpak/
 .flatpak-builder/

@@ -6,12 +6,14 @@ add_library(anilex_core STATIC
     ${PROJECT_SOURCE_DIR}/include/auth/AuthServer.h
 )
 target_link_libraries(anilex_core PUBLIC
-        Qt6::Core
-        Qt6::Network
+    Qt6::Core
+    Qt6::Network
 )
 target_include_directories(anilex_core PUBLIC
-        "${PROJECT_SOURCE_DIR}/include"
+    "${PROJECT_BINARY_DIR}/include"
+    "${PROJECT_SOURCE_DIR}/include"
 )
+add_dependencies(anilex_core anilex_codegen)
 
 set_target_properties(anilex_core PROPERTIES
     AUTOMOC OFF
@@ -22,14 +24,14 @@ anilex_set_options(anilex_core)
 
 # put only files here which needs moc
 add_library(anilex_moc STATIC
-        # includes
-        "${PROJECT_SOURCE_DIR}/include/generated/GraphQLEnums.h"
+    # includes
+    ${PROJECT_SOURCE_DIR}/include/EnumConverter.hpp
 )
 target_link_libraries(anilex_moc PUBLIC
-        anilex_core
-        Qt6::Gui
-        Qt6::Widgets
-        Qt6Keychain::Qt6Keychain
+    anilex_core
+    Qt6::Gui
+    Qt6::Widgets
+    Qt6Keychain::Qt6Keychain
 )
 anilex_set_options(anilex_moc)
 
@@ -37,7 +39,8 @@ qt_add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE anilex_moc)
 anilex_set_options(${PROJECT_NAME})
 
-target_precompile_headers(AniLex PRIVATE
+if(ANILEX_USE_PCH)
+    target_precompile_headers(AniLex PRIVATE
         <QApplication>
         <QWidget>
         <QString>
@@ -48,19 +51,20 @@ target_precompile_headers(AniLex PRIVATE
         <QNetworkAccessManager>
         <QNetworkRequest>
         <QNetworkReply>
-)
+    )
+endif()
 
 qt_add_translations(${PROJECT_NAME}
-        TS_FILES
-        ../assets/translations/anilex_de_DE.ts
-        ../assets/translations/anilex_en_US.ts
-        ../assets/translations/anilex_es_ES.ts
-        ../assets/translations/anilex_ja_JP.ts
-        RESOURCE_PREFIX "/i18n"
+    TS_FILES
+    ../assets/translations/anilex_de_DE.ts
+    ../assets/translations/anilex_en_US.ts
+    ../assets/translations/anilex_es_ES.ts
+    ../assets/translations/anilex_ja_JP.ts
+    RESOURCE_PREFIX "/i18n"
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE anilex_sources)
+include(GNUInstallDirs)
 
 install(TARGETS ${PROJECT_NAME}
-        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )

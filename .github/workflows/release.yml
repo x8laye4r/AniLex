@@ -10,6 +10,7 @@ jobs:
       image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10
       options: --privileged
     strategy:
+      fail-fast: false
       matrix:
         variant:
           - arch: x86_64
@@ -25,6 +26,7 @@ jobs:
           manifest-path: ./manifest.yml
           arch: ${{ matrix.variant.arch }}
           verbose: true
+          upload-artifact: false
 
       - name: "Upload Artifact"
         uses: actions/upload-artifact@v7
@@ -78,16 +80,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - uses: actions/checkout@v7
+
       - name: "Download artifacts"
         uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+
       - name: "Inspect directory after downloading Artifacts"
-        run: ls -alFR
+        run: ls -alFR artifacts
+
       - name: "Create release and upload artifacts"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           shopt -s globstar
-          wget -q https://github.com/TheAssassin/pyuploadtool/releases/download/continuous/pyuploadtool-x86_64.AppImage
-          chmod +x pyuploadtool-x86_64.AppImage
-          GITHUB_CONTINUOUS_RELEASE_TYPE=stable ./pyuploadtool-x86_64.AppImage **/AniLex*.AppImage*
-          GITHUB_CONTINUOUS_RELEASE_TYPE=stable ./pyuploadtool-x86_64.AppImage **/AniLex*.flatpak*
+          VERSION="$(grep -oP 'project\(AniLex VERSION \K[0-9.]+' CMakeLists.txt)"
+          echo "Releasing v$VERSION"
+          gh release create "v$VERSION" \
+            --target "$GITHUB_SHA" \
+            --title "AniLex v$VERSION" \
+            --generate-notes \
+            artifacts/**/AniLex*.AppImage* artifacts/**/AniLex*.flatpak*
