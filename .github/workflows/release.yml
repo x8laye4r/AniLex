@@ -1,4 +1,4 @@
-name: CI
+name: Release
 on:
   workflow_dispatch:
 
@@ -104,7 +104,7 @@ jobs:
             dir="$(dirname "$f")"
             base="$(basename "$f")"
             if [[ "$base" != *"$VERSION"* ]]; then
-              new_base="${base/AniLex/AniLex-$VERSION}"
+              new_base="${base/AniLex/AniLex-v$VERSION}"
               mv "$f" "$dir/$new_base"
               f="$dir/$new_base"
             fi

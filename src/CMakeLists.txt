@@ -1,9 +1,6 @@
 # put here files here which don't need moc
 add_library(anilex_core STATIC
-    ${PROJECT_SOURCE_DIR}/src/auth/Authenticator.cpp
-    ${PROJECT_SOURCE_DIR}/include/auth/Authenticator.h
-    ${PROJECT_SOURCE_DIR}/src/auth/AuthServer.cpp
-    ${PROJECT_SOURCE_DIR}/include/auth/AuthServer.h
+    ${PROJECT_SOURCE_DIR}/src/tmp.cpp # tmp file for not getting errors
 )
 target_link_libraries(anilex_core PUBLIC
     Qt6::Core
@@ -26,11 +23,20 @@ anilex_set_options(anilex_core)
 add_library(anilex_moc STATIC
     # includes
     ${PROJECT_SOURCE_DIR}/include/EnumConverter.hpp
+    ${PROJECT_SOURCE_DIR}/src/Keyring.cpp
+    ${PROJECT_SOURCE_DIR}/include/Keyring.h
+    ${PROJECT_SOURCE_DIR}/src/auth/AniListAuthService.cpp
+    ${PROJECT_SOURCE_DIR}/include/auth/AniListAuthService.h
+    ${PROJECT_SOURCE_DIR}/src/auth/OAuthCallbackServer.cpp
+    ${PROJECT_SOURCE_DIR}/include/auth/OAuthCallbackServer.h
+    ${PROJECT_SOURCE_DIR}/src/auth/AuthController.cpp
+    ${PROJECT_SOURCE_DIR}/include/auth/AuthController.h
 )
 target_link_libraries(anilex_moc PUBLIC
     anilex_core
     Qt6::Gui
     Qt6::Widgets
+    Qt6::HttpServer
     Qt6Keychain::Qt6Keychain
 )
 anilex_set_options(anilex_moc)

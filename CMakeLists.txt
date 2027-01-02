@@ -37,7 +37,7 @@ if (UNIX AND NOT APPLE)
     add_compile_options($<$<CONFIG:Debug>:-gsplit-dwarf>)
 endif()
 
-set(QT_REQUIREMENTS Core Gui Widgets Network LinguistTools)
+set(QT_REQUIREMENTS Core Gui Widgets Network LinguistTools HttpServer)
 if(ANILEX_BUILD_TESTS)
     list(APPEND QT_REQUIREMENTS Test)
 endif()

@@ -2,13 +2,17 @@
 #include <QTranslator>
 #include <QLocale>
 #include <QDebug>
-#include <QtGlobal>
 #include <QString>
 #include <QWidget>
-#include <QDir>
-#include <cstdlib>
-#include "generated/operations/GetMediaDetailsQuery.h"
+#include <QPushButton>
+#include <QSizePolicy>
+#include <QHBoxLayout>
+
+#include "Keyring.h"
 #include "Version.h"
+#include "auth/AniListAuthService.h"
+#include "auth/AuthController.h"
+#include "auth/OAuthCallbackServer.h"
 using namespace Qt::StringLiterals;
 
 int main(int argc, char *argv[]) {
@@ -27,6 +31,28 @@ int main(int argc, char *argv[]) {
   }
 
   QWidget window;
+	// Testing if auth is working correctly
+	window.setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+  auto *layout = new QHBoxLayout(&window);
+	auto *btn = new QPushButton(QObject::tr("Authenticate"));
+	layout->addWidget(btn);
+	window.setLayout(layout);
+
+
+	const auto keyring = new Keyring(&window);
+	const auto server = new OAuthCallbackServer(&window);
+	const auto auth = new AniListAuthService(server, CLIENT_ID, &window);
+	const auto authController = new AuthController(auth, keyring, &window);
+
+	QObject::connect(btn, &QPushButton::clicked, authController, &AuthController::login);
+	QObject::connect(keyring, &Keyring::keyRead, keyring, [](const QString &key, const QString &token) {
+		qInfo() << "Token:" << token;
+	});
+
+	keyring->readKey("token"_L1);
+
+
+
   window.show();
 
   return QApplication::exec();
